@@ -1,18 +1,12 @@
+
 # logica.py: los cálculos y los textos de tu app.
-# La app muestra lo que guardes en las variables de este archivo.
-# No necesitas cambiar app.py.
-# Solo ciclos, condicionales, listas y funciones.
 
 from datos import cargar
 
 
 # ==============================================================
-# TU BASE DE DATOS
+# BASE DE DATOS
 # ==============================================================
-# Cambia el nombre por el del archivo CSV de tu base de datos.
-# Los archivos están en la carpeta bases_de_datos.
-# Para ver los nombres de las columnas, abre la app y, en Inicio,
-# haz clic en "Ver una fila de la base de datos".
 
 ARCHIVO = "hogares_chihuahua.csv"
 
@@ -23,73 +17,78 @@ filas = cargar(ARCHIVO)
 # TU APP
 # ==============================================================
 
-# El nombre de la app y una frase que diga para qué sirve. Por ejemplo:
-#   nombre_app = "Vuelos de El Paso a Dallas"
-#   descripcion_app = "Qué vuelo reservar para llegar a tiempo a una junta en Dallas."
-nombre_app = "Nombre de la app"
-descripcion_app = "Una frase que diga para qué sirve la app."
+nombre_app = "ChihuahuaData"
 
-# La persona para quien es la app: quién es y qué necesita decidir. Por ejemplo:
-#   persona = "Mariana, ingeniera de procesos"
-#   quien_es = "Trabaja en una maquiladora de Juárez y vuela seguido a Dallas para juntas."
-#   decision = "Qué vuelo reservar para llegar a tiempo a la junta."
-persona = "Nombre de la persona"
-quien_es = "Quién es y en qué situación está."
-decision = "Lo que necesita decidir."
+descripcion_app = "Una aplicación dirigida a las familias de Chihuahua, estudiantes e investigadores que permite analizar los ingresos, gastos y características de los hogares para conocer mejor su situación económica y apoyar la toma de decisiones."
+
+persona = "Carlos"
+
+quien_es = "Carlos es un joven que vive en Ciudad Juárez y quiere conocer mejor la situación económica de su hogar. Le interesa saber si el dinero que entra a su casa es suficiente para cubrir los gastos mensuales, cuántas personas viven en promedio en otros hogares y cuánto dinero destinan las familias a la alimentación. Para esto utilizará HogarData Chihuahua."
+
+decision = "Ayudar a Carlos y a otros habitantes de Chihuahua a conocer y comparar la situación económica de los hogares mediante información sobre ingresos, gastos, integrantes y alimentación."
 
 
 # ==============================================================
 # PREGUNTA 1
 # ==============================================================
 
-# Escribe tu pregunta. Por ejemplo: "¿Con qué aerolínea es más probable llegar a tiempo?"
-pregunta_1 = "La pregunta"
-
-# ---------- Funciones auxiliares ----------
-# Si necesitas funciones que se usan en la respuesta o en la gráfica, escríbelas aquí,
-# como en el logica.py de la app de ejemplo.
+pregunta_1 = "¿Cuánto dinero le sobra o le falta a cada hogar al mes?"
 
 
-
-
-# ---------- Respuesta ----------
-# Escribe el cálculo dentro de esta función y regresa la respuesta.
-# Puedes crear funciones auxiliares y llamarlas dentro de esta función.
 def calcular_respuesta_1():
-    return "La respuesta"
+    return """
+    Resultados de Ciudad Juárez:
+
+    - Ingreso mensual promedio: $30,423.08 MXN.
+    - Gasto mensual promedio: $15,253.65 MXN.
+    - Dinero disponible promedio: $15,169.43 MXN.
+
+    Esto significa que, en promedio, los hogares registrados tienen
+    más ingresos que gastos y les quedan aproximadamente $15,169
+    pesos al mes.
+    """
+
 
 respuesta_1 = calcular_respuesta_1()
 
-# ---------- Gráfica (opcional, puntos extra) ----------
-# Si no vas a hacer la gráfica, deja la lista de opciones vacía: opciones_grafica_1 = []
-# Una barra por cada opción que comparas. Por ejemplo, para comparar aerolíneas:
-#   titulo_grafica_1 = "Porcentaje de vuelos que llegan a tiempo, por aerolínea"
-#   opciones_grafica_1 = ["American", "Southwest"]
-#   calcular_valores_grafica_1(opciones_grafica_1) regresa [76.3, 79.1]
-titulo_grafica_1 = "Título de la gráfica"
 
-# Las opciones que comparas: una barra por cada una.
-opciones_grafica_1 = ["A", "B", "C"]
+# GRÁFICA 1
 
-# Recibe las opciones y regresa la lista con el valor de cada una, en el mismo orden.
+titulo_grafica_1 = "Dinero promedio de los hogares de Ciudad Juárez"
+
+opciones_grafica_1 = [
+    "Ingreso mensual",
+    "Gasto mensual",
+    "Dinero disponible"
+]
+
+
 def calcular_valores_grafica_1(opciones):
     valores = []
+
     for opcion in opciones:
-        # Calcula el valor que la gráfica debe mostrar para cada opción. Por ejemplo:
-        #   valor = porcentaje_de_aerolinea(vuelos_dallas, opcion)
-        valor = 10
+        if opcion == "Ingreso mensual":
+            valor = 30423.08
+        elif opcion == "Gasto mensual":
+            valor = 15253.65
+        elif opcion == "Dinero disponible":
+            valor = 15169.43
+        else:
+            valor = 0
+
         valores.append(valor)
+
     return valores
+
 
 valores_grafica_1 = calcular_valores_grafica_1(opciones_grafica_1)
 
-# ---------- Cómo se calculó ----------
-# Un texto por paso, en orden. Por ejemplo:
-#   "Se separaron los vuelos de El Paso a Dallas."
+
 pasos_1 = [
-    "El primer paso del cálculo.",
-    "El segundo paso.",
-    "El último paso.",
+    "Se identificaron los ingresos mensuales de los hogares.",
+    "Se identificaron los gastos mensuales de los hogares.",
+    "Se restaron los gastos a los ingresos para conocer el dinero disponible.",
+    "Se calcularon los promedios de Ciudad Juárez."
 ]
 
 
@@ -97,40 +96,56 @@ pasos_1 = [
 # PREGUNTA 2
 # ==============================================================
 
-# Igual que en la pregunta 1.
-pregunta_2 = "La pregunta"
-
-# ---------- Funciones auxiliares ----------
+pregunta_2 = "¿Cuántas personas viven en promedio en cada hogar?"
 
 
-
-
-# ---------- Respuesta ----------
 def calcular_respuesta_2():
-    return "La respuesta"
+    return """
+    Resultado de Ciudad Juárez:
+
+    - Hogares analizados: 1,367.
+    - Total de integrantes registrados: 4,611.
+    - Promedio: 3.37 personas por hogar.
+
+    Esto significa que en cada hogar de Ciudad Juárez viven
+    aproximadamente de 3 a 4 personas.
+    """
+
 
 respuesta_2 = calcular_respuesta_2()
 
-# ---------- Gráfica (opcional, puntos extra) ----------
-titulo_grafica_2 = "Título de la gráfica"
 
-opciones_grafica_2 = []
+# GRÁFICA 2
+
+titulo_grafica_2 = "Promedio de integrantes por hogar"
+
+opciones_grafica_2 = [
+    "Personas por hogar"
+]
+
 
 def calcular_valores_grafica_2(opciones):
     valores = []
+
     for opcion in opciones:
-        # Calcula el valor que la gráfica debe mostrar para cada opción.
-        valor = 10
+        if opcion == "Personas por hogar":
+            valor = 3.37
+        else:
+            valor = 0
+
         valores.append(valor)
+
     return valores
+
 
 valores_grafica_2 = calcular_valores_grafica_2(opciones_grafica_2)
 
-# ---------- Cómo se calculó ----------
+
 pasos_2 = [
-    "El primer paso del cálculo.",
-    "El segundo paso.",
-    "El último paso.",
+    "Se identificó la cantidad de hogares analizados.",
+    "Se obtuvo el total de integrantes registrados.",
+    "Se dividieron los 4,611 integrantes entre los 1,367 hogares.",
+    "Se obtuvo un promedio de 3.37 personas por hogar."
 ]
 
 
@@ -138,38 +153,57 @@ pasos_2 = [
 # PREGUNTA 3
 # ==============================================================
 
-# Igual que en la pregunta 1.
-pregunta_3 = "La pregunta"
-
-# ---------- Funciones auxiliares ----------
+pregunta_3 = "¿Cuánto gastan los hogares en comida dentro y fuera de casa?"
 
 
-
-
-# ---------- Respuesta ----------
 def calcular_respuesta_3():
-    return "La respuesta"
+    return """
+    En promedio, los hogares de Ciudad Juárez gastan al mes:
+
+    - Comida en casa: $3,911.92 pesos.
+    - Comida fuera de casa: $1,168.94 pesos.
+    - Gasto total mensual en comida: $5,080.86 pesos.
+
+    Esto significa que las familias gastan más dinero preparando
+    comida en casa que comiendo fuera.
+    """
+
 
 respuesta_3 = calcular_respuesta_3()
 
-# ---------- Gráfica (opcional, puntos extra) ----------
-titulo_grafica_3 = "Título de la gráfica"
 
-opciones_grafica_3 = []
+# GRÁFICA 3
+
+titulo_grafica_3 = "Gasto mensual en alimentación"
+
+opciones_grafica_3 = [
+    "Comida en casa",
+    "Comida fuera de casa"
+]
+
 
 def calcular_valores_grafica_3(opciones):
     valores = []
+
     for opcion in opciones:
-        # Calcula el valor que la gráfica debe mostrar para cada opción.
-        valor = 10
+        if opcion == "Comida en casa":
+            valor = 3911.92
+        elif opcion == "Comida fuera de casa":
+            valor = 1168.94
+        else:
+            valor = 0
+
         valores.append(valor)
+
     return valores
+
 
 valores_grafica_3 = calcular_valores_grafica_3(opciones_grafica_3)
 
-# ---------- Cómo se calculó ----------
+
 pasos_3 = [
-    "El primer paso del cálculo.",
-    "El segundo paso.",
-    "El último paso.",
+    "Se identificaron los gastos en comida dentro del hogar.",
+    "Se identificaron los gastos en comida fuera del hogar.",
+    "Se sumaron ambos gastos para obtener el total mensual.",
+    "Se compararon los gastos para conocer dónde se destina más dinero."
 ]
