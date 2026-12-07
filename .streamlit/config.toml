@@ -1,26 +1,31 @@
 
+# Tema institucional para ChihuahuaData
+
 [theme]
+
 base = "light"
 
-# Identidad visual
-primaryColor = "#0D9488"
+# Verde institucional
+primaryColor = "#235B4E"
 
-# Gráficas
+# Colores de las gráficas
 chartCategoricalColors = [
-    "#0D9488",
-    "#2563EB",
-    "#F59E0B",
-    "#8B5CF6",
-    "#EC4899",
-    "#14B8A6"
+    "#235B4E",
+    "#691C32",
+    "#A57F2C",
+    "#64748B",
+    "#3B7A78",
+    "#9B6A78"
 ]
 
-# Fondos
-backgroundColor = "#F3F6FA"
-secondaryBackgroundColor = "#E5EDF5"
+# Fondo principal
+backgroundColor = "#F7F8F6"
+
+# Fondo de menús y recuadros
+secondaryBackgroundColor = "#E9EFEC"
 
 # Texto
-textColor = "#172B4D"
+textColor = "#252B29"
 
 # Tipografía
 font = "sans serif"
