@@ -30,3 +30,11 @@ textColor = "#252B29"
 # Tipografía
 font = "sans serif"
 headingFont = "sans serif"
+
+[theme]
+base = "dark"
+primaryColor = "#3B82F6"
+backgroundColor = "#080E1B"
+secondaryBackgroundColor = "#111C30"
+textColor = "#F8FAFC"
+font = "sans serif"
