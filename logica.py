@@ -12,6 +12,33 @@ ARCHIVO = "hogares_chihuahua.csv"
 
 filas = cargar(ARCHIVO)
 
+municipio_objetivo = "Juárez"
+
+# Filtramos únicamente los hogares de Ciudad Juárez.
+hogares_juarez = []
+
+for fila in filas:
+    if fila["municipio"] == municipio_objetivo:
+        hogares_juarez.append(fila)
+
+
+# Función para calcular el promedio de cualquier columna.
+def calcular_promedio(registros, columna):
+    suma = 0
+    cantidad = 0
+
+    for fila in registros:
+        valor = fila[columna]
+
+        if valor is not None:
+            suma += valor
+            cantidad += 1
+
+    if cantidad > 0:
+        return suma / cantidad
+
+    return 0
+
 
 # ==============================================================
 # TU APP
@@ -36,16 +63,27 @@ pregunta_1 = "¿Cuánto dinero le sobra o le falta a cada hogar al mes?"
 
 
 def calcular_respuesta_1():
-    return """
+
+    ingreso_promedio = calcular_promedio(
+        hogares_juarez, "ingreso_mensual"
+    )
+
+    gasto_promedio = calcular_promedio(
+        hogares_juarez, "gasto_mensual"
+    )
+
+    disponible_promedio = ingreso_promedio - gasto_promedio
+
+    return f"""
     Resultados de Ciudad Juárez:
 
-    - Ingreso mensual promedio: $30,423.08 MXN.
-    - Gasto mensual promedio: $15,253.65 MXN.
-    - Dinero disponible promedio: $15,169.43 MXN.
+    - Ingreso mensual promedio: ${ingreso_promedio:,.2f} MXN.
+    - Gasto mensual promedio: ${gasto_promedio:,.2f} MXN.
+    - Dinero disponible promedio: ${disponible_promedio:,.2f} MXN.
 
     Esto significa que, en promedio, los hogares registrados tienen
-    más ingresos que gastos y les quedan aproximadamente $15,169
-    pesos al mes.
+    más ingresos que gastos y les quedan aproximadamente
+    ${disponible_promedio:,.2f} pesos al mes.
     """
 
 
@@ -64,15 +102,30 @@ opciones_grafica_1 = [
 
 
 def calcular_valores_grafica_1(opciones):
+
+    ingreso = calcular_promedio(
+        hogares_juarez, "ingreso_mensual"
+    )
+
+    gasto = calcular_promedio(
+        hogares_juarez, "gasto_mensual"
+    )
+
+    disponible = ingreso - gasto
+
     valores = []
 
     for opcion in opciones:
+
         if opcion == "Ingreso mensual":
-            valor = 30423.08
+            valor = ingreso
+
         elif opcion == "Gasto mensual":
-            valor = 15253.65
+            valor = gasto
+
         elif opcion == "Dinero disponible":
-            valor = 15169.43
+            valor = disponible
+
         else:
             valor = 0
 
@@ -81,14 +134,16 @@ def calcular_valores_grafica_1(opciones):
     return valores
 
 
-valores_grafica_1 = calcular_valores_grafica_1(opciones_grafica_1)
+valores_grafica_1 = calcular_valores_grafica_1(
+    opciones_grafica_1
+)
 
 
 pasos_1 = [
-    "Se identificaron los ingresos mensuales de los hogares.",
+    "Se identificaron los ingresos mensuales de los hogares de Ciudad Juárez.",
     "Se identificaron los gastos mensuales de los hogares.",
-    "Se restaron los gastos a los ingresos para conocer el dinero disponible.",
-    "Se calcularon los promedios de Ciudad Juárez."
+    "Se calcularon los promedios de ingresos y gastos utilizando los datos del CSV.",
+    "Se restó el gasto promedio al ingreso promedio para conocer el dinero disponible."
 ]
 
 
@@ -100,12 +155,26 @@ pregunta_2 = "¿Cuántas personas viven en promedio en cada hogar?"
 
 
 def calcular_respuesta_2():
-    return """
+
+    total_hogares = len(hogares_juarez)
+
+    total_integrantes = 0
+
+    for fila in hogares_juarez:
+        if fila["integrantes"] is not None:
+            total_integrantes += fila["integrantes"]
+
+    if total_hogares > 0:
+        promedio_integrantes = total_integrantes / total_hogares
+    else:
+        promedio_integrantes = 0
+
+    return f"""
     Resultado de Ciudad Juárez:
 
-    - Hogares analizados: 1,367.
-    - Total de integrantes registrados: 4,611.
-    - Promedio: 3.37 personas por hogar.
+    - Hogares analizados: {total_hogares:,}.
+    - Total de integrantes registrados: {total_integrantes:,}.
+    - Promedio: {promedio_integrantes:.2f} personas por hogar.
 
     Esto significa que en cada hogar de Ciudad Juárez viven
     aproximadamente de 3 a 4 personas.
@@ -125,11 +194,17 @@ opciones_grafica_2 = [
 
 
 def calcular_valores_grafica_2(opciones):
+
+    promedio_integrantes = calcular_promedio(
+        hogares_juarez, "integrantes"
+    )
+
     valores = []
 
     for opcion in opciones:
+
         if opcion == "Personas por hogar":
-            valor = 3.37
+            valor = promedio_integrantes
         else:
             valor = 0
 
@@ -138,14 +213,16 @@ def calcular_valores_grafica_2(opciones):
     return valores
 
 
-valores_grafica_2 = calcular_valores_grafica_2(opciones_grafica_2)
+valores_grafica_2 = calcular_valores_grafica_2(
+    opciones_grafica_2
+)
 
 
 pasos_2 = [
-    "Se identificó la cantidad de hogares analizados.",
-    "Se obtuvo el total de integrantes registrados.",
-    "Se dividieron los 4,611 integrantes entre los 1,367 hogares.",
-    "Se obtuvo un promedio de 3.37 personas por hogar."
+    "Se filtraron los hogares correspondientes a Ciudad Juárez.",
+    "Se recorrieron los registros para sumar sus integrantes.",
+    "Se contó la cantidad de hogares analizados.",
+    "Se dividió el total de integrantes entre el número de hogares para obtener el promedio."
 ]
 
 
@@ -157,12 +234,23 @@ pregunta_3 = "¿Cuánto gastan los hogares en comida dentro y fuera de casa?"
 
 
 def calcular_respuesta_3():
-    return """
+
+    comida_casa = calcular_promedio(
+        hogares_juarez, "gasto_comida_casa"
+    )
+
+    comida_fuera = calcular_promedio(
+        hogares_juarez, "gasto_comida_fuera"
+    )
+
+    gasto_total = comida_casa + comida_fuera
+
+    return f"""
     En promedio, los hogares de Ciudad Juárez gastan al mes:
 
-    - Comida en casa: $3,911.92 pesos.
-    - Comida fuera de casa: $1,168.94 pesos.
-    - Gasto total mensual en comida: $5,080.86 pesos.
+    - Comida en casa: ${comida_casa:,.2f} pesos.
+    - Comida fuera de casa: ${comida_fuera:,.2f} pesos.
+    - Gasto total mensual en comida: ${gasto_total:,.2f} pesos.
 
     Esto significa que las familias gastan más dinero preparando
     comida en casa que comiendo fuera.
@@ -183,13 +271,25 @@ opciones_grafica_3 = [
 
 
 def calcular_valores_grafica_3(opciones):
+
+    comida_casa = calcular_promedio(
+        hogares_juarez, "gasto_comida_casa"
+    )
+
+    comida_fuera = calcular_promedio(
+        hogares_juarez, "gasto_comida_fuera"
+    )
+
     valores = []
 
     for opcion in opciones:
+
         if opcion == "Comida en casa":
-            valor = 3911.92
+            valor = comida_casa
+
         elif opcion == "Comida fuera de casa":
-            valor = 1168.94
+            valor = comida_fuera
+
         else:
             valor = 0
 
@@ -198,12 +298,14 @@ def calcular_valores_grafica_3(opciones):
     return valores
 
 
-valores_grafica_3 = calcular_valores_grafica_3(opciones_grafica_3)
+valores_grafica_3 = calcular_valores_grafica_3(
+    opciones_grafica_3
+)
 
 
 pasos_3 = [
     "Se identificaron los gastos en comida dentro del hogar.",
     "Se identificaron los gastos en comida fuera del hogar.",
-    "Se sumaron ambos gastos para obtener el total mensual.",
-    "Se compararon los gastos para conocer dónde se destina más dinero."
+    "Se calcularon los promedios de ambos gastos utilizando los datos del CSV.",
+    "Se sumaron los promedios y se compararon para conocer dónde se destina más dinero."
 ]
